@@ -15,14 +15,14 @@ st.write("Upload a file, preview details, calculate cost, get a token, and print
 
 # --- User input ---
 username = st.text_input("Enter your name:")
-uploaded_file = st.file_uploader("📂 Upload your document (PDF preferred):", type=["pdf", "txt", "docx"])
+uploaded_file = st.file_uploader("📂 Upload your new  document (PDF preferred):", type=["pdf", "txt", "docx"])
 
 if uploaded_file and username:
     temp_dir = tempfile.mkdtemp()
     temp_path = os.path.join(temp_dir, uploaded_file.name)
     with open(temp_path, "wb") as f:
         f.write(uploaded_file.getbuffer())
-    st.success(f"✅ File saved at {temp_path}")
+    st.success(f"✅ File saved at new {temp_path}")
 
     # --- Page counting (PDF only) ---
     num_pages = None
